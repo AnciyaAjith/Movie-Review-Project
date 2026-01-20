@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <link rel="stylesheet" href="{% static 'css/user-profile.css' %}">
+</head>
+<body>
+
+    <div class="container">
+        <h2>User Profile</h2>
+
+        <form action="{% url 'userUpdateProfile' %}" method="post">
+        {% csrf_token %}
+            
+            <div class="input-box">
+                <label>Id</label>
+                <input type="text" value="{{person.id}}" readonly>
+            </div>
+            <div class="input-box">
+                <label>Full Name</label>
+                <input type="text" value="{{person.cname}}" name="name">
+            </div>
+
+            <div class="input-box">
+                <label>Email</label>
+                <input type="email" value="{{person.cemail}}" name="email">
+            </div>
+
+            <div class="input-box">
+                <label>Username</label>
+                <input type="text" value="{{person.cusername}}" name="uname">
+            </div>
+
+            <div class="input-box">
+                <label>Password</label>
+                <input type="password" value="{{person.cpassword}}" name="password">
+            </div>
+
+            <button type="submit" class="btn">Edit</button>
+
+            
+        </form>
+    </div>
+
+</body>
+</html>

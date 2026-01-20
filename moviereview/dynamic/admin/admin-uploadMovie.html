@@ -1,0 +1,51 @@
+{% extends 'admin/admin-base.html' %}
+{% load static %}
+{% block 'style' %} 
+     <link rel="stylesheet" href="{% static 'css/admin-uploadMovie.css' %}">
+{% endblock %}
+
+{% block 'content' %} 
+
+   <div class="container" style="margin-left: 250px;">
+     <h1>Add Movie</h1>
+     <h3>{{success}}</h3>
+     <h3>{{error}}</h3>
+
+    <form enctype="multipart/form-data" method="post">
+      {% csrf_token %}
+      <div class="col">
+        <label>Movie Name</label>
+        <input type="text" name="mn" required />
+
+        <label>Description</label>
+        <textarea name="md" required></textarea>
+
+        <label>Movie Genre</label><br>
+        <div class="genre-row">
+        <input type="radio" name="mg" value="action" id="g1">
+        <label for="g1">Action</label><br>
+
+        <input type="radio" name="mg" value="comedy" id="g2">
+        <label for="g2">Comedy</label><br>
+
+        <input type="radio" name="mg" value="drama" id="g3">
+        <label for="g3">Drama</label><br>
+        
+        </div>
+        
+        <label>Release Date</label>
+        <input type="date" / name="mrd">
+
+        <label>Movie Poster</label>
+        <input type="file" accept="image/*" name="mi" />
+
+        <button class="btn">Upload</button>
+      </div>
+
+      <div class="col">
+        
+        
+      </div>
+    </form>
+  </div>
+{% endblock %}

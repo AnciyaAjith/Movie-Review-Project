@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Review</title>
+    <link rel="stylesheet" href="{% static 'css/edit-myreview.css' %}">
+</head>
+<body>
+
+<h2>Edit Your Review</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Title:</label><br>
+    <input type="text" name="review_title" value="{{ review.review_title }}"><br><br>
+
+    <label>Comment:</label><br>
+    <textarea name="comment">{{ review.comment }}</textarea><br><br>
+
+    <label>Rating (1 to 5):</label><br>
+    <input type="number" name="rating" value="{{ review.rating }}" min="1" max="5"><br><br>
+
+    <button type="submit">Update Review</button>
+</form>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+{% extends 'admin/admin-base.html' %}
+{% load static %}
+{% block 'style' %} 
+     <link rel="stylesheet" href="{% static 'css/admin-editMovie.css' %}">
+{% endblock %}
+
+{% block 'content' %} 
+
+  
+
+<div class="container" style="margin-left: 250px;"></div>
+<h2>Edit Movie</h2>
+
+<form method="POST" action="{% url 'updateMovie' %}" enctype="multipart/form-data" style="margin-left: 250px;">
+    {% csrf_token %}
+
+    <input type="text" name="id" value="{{movie.id}}" readonly>
+    <label>Movie Name:</label><br>
+    <input type="text" name="name" value="{{ movie.movie_name }}" required><br><br>
+
+    <label>Genre:</label><br>
+    <input type="text" name="genre" value="{{ movie.movie_genre }}" required><br><br>
+
+    <label>Description:</label><br>
+    <textarea name="desc" required>{{ movie.movie_description }}</textarea><br><br>
+
+    <label>Release Date:</label><br>
+    <input type="date" name="rdate" value="{{ movie.movie_releasedate }}" required><br><br>
+
+    
+
+    <button type="submit">Update Movie</button>
+</form>
+
+{% endblock %}

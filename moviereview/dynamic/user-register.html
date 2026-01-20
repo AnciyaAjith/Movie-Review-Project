@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <link rel="stylesheet" href="{% static 'css/user-register.css' %}">
+    <script src="{% static 'js/user-register.js' %}"></script>
+</head>
+<body>
+
+    <div class="container">
+        <h2>User Registration</h2>
+
+        <form action="#" method="post">
+        {% csrf_token %}
+            
+            <div class="input-box">
+                <label>Full Name</label>
+                <input type="text" placeholder="Enter your full name" required name="name">
+            </div>
+
+            <div class="input-box">
+                <label>Email</label>
+                <input type="email" placeholder="Enter your email" required name="email">
+            </div>
+
+            <div class="input-box">
+                <label>Username</label>
+                <input type="text" placeholder="Create a username" required name="uname">
+            </div>
+
+            <div class="input-box">
+                <label>Password</label>
+                <input type="password" placeholder="Enter password" required name="password">
+            </div>
+
+            <div class="input-box">
+                <label>Confirm Password</label>
+                <input type="password" placeholder="Re-enter password" required>
+            </div>
+
+            <button type="submit" class="btn">Register</button>
+
+            <p class="login-link">Already have an account? <a href="{% url 'userLogin' %}">Login</a></p>
+
+        </form>
+    </div>
+
+</body>
+</html>

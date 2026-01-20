@@ -1,0 +1,85 @@
+{% extends 'admin/admin-base.html' %}
+{% block 'content' %}
+<style>
+    table{
+    width: 80%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+th{
+    background: hsl(220, 71%, 13%);
+    color: white;
+    padding: 12px;
+    text-align: center;
+    font-size: 15px;
+}
+
+td{
+    padding: 12px;
+    text-align: center;
+    font-size: 14px;
+    border-bottom: 1px solid #ddd;
+}
+
+tr:hover{
+    background: #f5f7ff;
+}
+
+.btn-edit{
+    padding: 5px 10px;
+    background: #007bff;
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.btn-delete{
+    padding: 5px 10px;
+    background: #dc3545;
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.btn-edit:hover{
+    background: #0056b3;
+}
+
+.btn-delete:hover{
+    background: #b02a37;
+}
+
+</style>
+        <table style="margin-left: 250px;">
+            <thead>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Username</th>
+                <th>Password</th>
+                <th>Action</th>
+            </thead>
+            <tbody>
+                <tr>
+                {% for i in users %}
+                    <td>{{i.id}}</td>
+                    <td>{{i.cname}}</td>
+                    <td>{{i.cemail}}</td>
+                    <td>{{i.cusername}}</td>
+                    <td>{{i.cpassword}}</td>
+                    <td>
+                        <a href="{% url 'editCustomer' i.id %}"><button>EDIT</button></a>
+                        <a href="{% url 'deleteCustomer' i.id %}"><button>DELETE</button></a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% endblock %}
+     

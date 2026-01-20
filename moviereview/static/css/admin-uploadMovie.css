@@ -1,0 +1,33 @@
+:root{--accent:#111827;--muted:#6b7280}
+body{font-family:Arial;margin:0;background:#f8fafc;color:#0f172a}
+.container{max-width:900px;margin:30px auto;padding:20px;background:#fff;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+h1{margin-bottom:16px;font-size:24px}
+form{display:grid;grid-template-columns:1fr 300px;gap:20px}
+.col{display:flex;flex-direction:column;gap:15px}
+label{font-size:14px;color:var(--muted)}
+input[type=text],textarea,select,input[type=date]{padding:10px;border:1px solid #ddd;border-radius:8px;font-size:14px;width:100%}
+textarea{min-height:100px}
+.poster-preview{width:100%;height:260px;background:#eee;border-radius:8px;object-fit:cover}
+.btn{padding:10px 14px;border:0;border-radius:8px;background:var(--accent);color:#fff;font-weight:600;cursor:pointer}
+@media(max-width:880px){form{grid-template-columns:1fr}}
+* Show genre in one row */
+.genre-group {
+    display: flex;
+    gap: 25px;               /* Space between items */
+    align-items: center;
+    margin-top: 8px;
+}
+
+.genre-group label {
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    white-space: nowrap;     /* Prevents wrapping */
+}
+
+.genre-group input[type="radio"] {
+    transform: scale(0.9);   /* Slightly smaller radio button */
+    cursor: pointer;
+}

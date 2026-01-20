@@ -1,0 +1,106 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Movie List</title>
+
+    <!-- Linking External CSS -->
+    <link rel="stylesheet" href="{% static 'css/view-movies.css' %}">
+</head>
+<body>
+    
+
+
+<div style="
+    background: linear-gradient(90deg, #000, #1c1c1c);
+    padding: 15px;
+    text-align: center;
+    border-radius: 8px;
+">
+
+    <a href="{% url 'home' %}"
+       style="
+       color: white;
+       margin: 0 18px;
+       text-decoration: none;
+       font-size: 16px;
+       font-weight: 600;
+       ">
+       Home
+    </a>
+
+    <a href="{% url 'viewMovies' %}"
+       style="
+       color: white;
+       margin: 0 18px;
+       text-decoration: none;
+       font-size: 16px;
+       font-weight: 600;
+       ">
+       Browse Movies
+    </a>
+
+    <a href="{% url 'myReview' %}"
+       style="
+       color: white;
+       margin: 0 18px;
+       text-decoration: none;
+       font-size: 16px;
+       font-weight: 600;
+       ">
+       My Reviews
+    </a>
+
+    <a href="{% url 'userProfile' request.session.userid %}"
+       style="
+       color: white;
+       margin: 0 18px;
+       text-decoration: none;
+       font-size: 16px;
+       font-weight: 600;
+       ">
+       Profile
+    </a>
+
+    <a href="{% url 'userLogout' %}"
+       style="
+       color: #ff4d4d;
+       margin: 0 18px;
+       text-decoration: none;
+       font-size: 16px;
+       font-weight: 600;
+       ">
+       Logout
+    </a>
+
+</div><br><br>
+
+<form method="get" class="search-form">
+    <input
+        type="text"
+        name="genre"
+        placeholder="Search by genre..."
+        value="{{ genre }}"
+        class="search-input"
+    >
+    <button type="submit" class="search-btn">
+        Search
+    </button>
+</form>
+<h2>🎬 All Movies</h2>
+<div class="container">
+    {% for m in movies %}
+    <div class="card">
+        <img src="{{ m.movie_poster.url }}" alt="Movie Poster">
+
+        <div class="movie-title">{{ m.movie_name }}</div>
+        <div class="genre">{{ m.movie_genre }}</div>
+
+        <a href="{% url 'movieDetails' m.id %}" class="review-btn">Movie Details ⭐</a>
+    </div>
+    {% endfor %}
+</div>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+{% extends 'admin/admin-base.html' %}
+{% block 'content' %}
+
+
+<h2 style="text-align: center;">All Reviews</h2>
+
+<table border="1" cellpadding="10" style="margin-left: 430px;">
+    <tr>
+        <th>Id</th>
+        <th>User</th>
+        <th>Movie</th>
+        <th>Rating</th>
+        <th>Comment</th>
+        
+        <th>Actions</th>
+    </tr>
+
+    {% for r in reviews %}
+    <tr>
+        <td>{{ r.id }}</td>
+        <td>{{ r.user.cname }}</td>
+        <td>{{ r.movie.movie_name }}</td>
+        <td>{{ r.rating }}</td>
+        <td>{{ r.comment }}</td>
+        
+
+        <td>
+            <a href="">
+                <!--<button>Edit</button>-->
+            </a>
+
+            <a href="{% url 'deleteReview' r.id %}">
+                <button style="background:red;color:white;">Delete</button>
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

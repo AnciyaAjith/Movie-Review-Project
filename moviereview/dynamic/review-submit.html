@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Submit Review</title>
+    <link rel="stylesheet" href="{% static 'css/review-submit.css' %}">
+</head>
+<body>
+
+<div class="review-container">
+    {% if error %}
+    <p style="color: red;">{{error}}</p>
+    {% endif %}
+
+    <h2>Submit Review for: {{ movie.movie_name }}</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <!-- Rating -->
+        <label><b>Rating:</b></label>
+        <select name="rating" required>
+            <option value="">Choose Rating</option>
+            <option value="1">⭐ 1 Star</option>
+            <option value="2">⭐ 2 Stars</option>
+            <option value="3">⭐ 3 Stars</option>
+            <option value="4">⭐ 4 Stars</option>
+            <option value="5">⭐ 5 Stars</option>
+        </select>
+
+        <!-- Review Title -->
+        <label><b>Review Title:</b></label>
+        <input type="text" name="review_title" placeholder="Enter review title" required>
+
+        <!-- Comment -->
+        <label><b>Comment:</b></label>
+        <textarea name="comment" rows="5" placeholder="Write your review..." required></textarea>
+
+        <button type="submit" class="btn-submit">Submit Review</button>
+    </form>
+
+</div>
+
+</body>
+</html>

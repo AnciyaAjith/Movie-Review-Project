@@ -1,0 +1,121 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/user-home.css' %}">
+</head>
+
+<body>
+
+    <header>
+        <h1>🎬 Movie Review System</h1>
+        <nav>
+            <a href="{% url 'home' %}">Home</a>
+            
+            {% if request.session.userid %}
+            <a href="{% url 'viewMovies' %}">Browse Movies</a>
+            <a href="{% url 'userLogout' %}">Logout</a>
+            <a href="{% url 'userProfile' request.session.userid %}">Profile</a>
+            <a href="{% url 'myReview' %}">My Reviews</a>
+            {% else %}
+            <a href="{% url 'userLogin' %}">Login</a>
+            <a href="{% url 'userRegister' %}">Register</a>
+            {% endif %}
+        </nav>
+    </header>
+    <div class="movie-card" style="width: 450px;height: 250px;margin-left: 400px;margin-top: 10px;">
+            <img src="{% static 'images/production1.jpg' %}" alt="Movie Poster">
+            <img src="{% static 'images/production2.jpg' %}" alt="Movie Poster">
+            <img src="{% static 'images/production3.jpg' %}" alt="Movie Poster">
+            </div>
+
+    <!---<section class="browse">
+        <h2>Browse Movies</h2>
+
+        <form class="filter-box">
+            <select>
+                <option>Genre</option>
+                <option>Action</option>
+                <option>Drama</option>
+                <option>Comedy</option>
+            </select>
+
+            <select>
+                <option>Release Year</option>
+                <option>2025</option>
+                <option>2024</option>
+                <option>2023</option>
+            </select>
+
+            <select>
+                <option>Popularity</option>
+                <option>Most Popular</option>
+                <option>Top Rated</option>
+            </select>
+
+            <button type="submit">Search</button>
+        </form>
+    </section>
+
+    <section class="movie-details">
+        <h2>Movie Details</h2>
+        <div class="movie-card">
+            <img src="{% static 'images/poster1.jpeg' %}" alt="Movie Poster">
+            <div>
+                <h3>Movie Title</h3>
+                <p>Genre: Action</p>
+                <p>Release Year: 2024</p>
+                <p>Average Rating: ⭐⭐⭐⭐☆ (4.0)</p>
+            </div>
+        </div>
+
+        <h3>Submit Your Review</h3>
+        <form class="review-form">
+            <label>Star Rating:</label>
+            <select>
+                <option>1 ⭐</option>
+                <option>2 ⭐</option>
+                <option>3 ⭐</option>
+                <option>4 ⭐</option>
+                <option>5 ⭐</option>
+            </select>
+
+            <textarea placeholder="Write your review..."></textarea>
+
+            <button type="submit">Submit Review</button>
+        </form>
+    </section>
+
+    <section class="user-reviews">
+        <h2>Your Reviews</h2>
+
+        <div class="review-box">
+            <h3>Movie Title</h3>
+            <p>Your Rating: ⭐⭐⭐⭐☆ (4)</p>
+            <p>Your Review: Very good movie!</p>
+            <button class="edit">Edit</button>
+            <button class="delete">Delete</button>
+        </div>
+
+    </section>
+
+    <section class="community">
+        <h2>Community Reviews</h2>
+
+        <div class="community-box">
+            <h3>Movie Title</h3>
+            <p>⭐ 4.5 Average Rating</p>
+            <ul>
+                <li>John: ⭐⭐⭐⭐⭐ (5)</li>
+                <li>Sara: ⭐⭐⭐⭐☆ (4)</li>
+                <li>Alex: ⭐⭐⭐☆☆ (3)</li>
+            </ul>
+        </div>
+    </section>--->
+
+</body>
+</html>
